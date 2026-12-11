@@ -87,21 +87,12 @@ alias q="pi -p --tools read,grep,find,ls --model opencode/big-pickle"
 # Terraform alias
 alias tf="tofu"
 alias tw="tf workspace select"
+
+alias cutt='cut -c1-$(($(tput cols)-5))'
+
 tfplan() {
     tf plan -out="$1.tfplan" &&
-    tf show -json "$1.tfplan" | tf-summarize -md | glow -
-}
-
-copyk3s ()
-{
-    host=$1
-    password=$2
-    file_to_append_to=$3
-    cluster_name=$4
-    ssh $host "echo '$password' | sudo -S cat /etc/rancher/k3s/k3s.yaml" | tee $file_to_append_to
-    sed -i "s|default|$cluster_name|g" $file_to_append_to
-    node_ip=$(echo -n $host | grep -oP "(?<=@).*")
-    sed -i "s|127.0.0.1|$node_ip|g" $file_to_append_to
+    tf show -json "$1.tfplan" | tf-summarize
 }
 
 topodsbynode() {

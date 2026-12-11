@@ -1,3 +1,4 @@
+typeset -U path fpath
 fpath=(~/.docker/completions \\$fpath)
 fpath=(~/.local/completions \\$fpath)
 fpath+=${ZDOTDIR:-~}/.zsh_functions
